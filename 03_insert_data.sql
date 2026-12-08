@@ -33,3 +33,60 @@ VALUES
 SELECT * FROM institutes;
 SELECT * FROM groups;
 SELECT * FROM students;
+INSERT INTO students (surname, name, father_name, group_id)
+VALUES
+('Попов', 'Леонард', 'Григорьевич',
+ (SELECT id FROM groups WHERE short_name = 'Б-ИВТ-25-2')),
+
+('Захаров', 'Айан', NULL,
+ (SELECT id FROM groups WHERE short_name = 'Б-ИВТ-25-2')),
+
+('Захарова', 'Сантейя', NULL,
+ (SELECT id FROM groups WHERE short_name = 'Б-ИВТ-25-2')),
+
+('Каратаев', 'Святослав', NULL,
+ (SELECT id FROM groups WHERE short_name = 'Б-ИВТ-25-2')),
+
+('Константинов', 'Вячеслав', NULL,
+ (SELECT id FROM groups WHERE short_name = 'Б-ИВТ-25-2')),
+
+('Наумов', 'Аял', NULL,
+ (SELECT id FROM groups WHERE short_name = 'Б-ИВТ-25-2')),
+
+('Гуринова', 'Дайаана', NULL,
+ (SELECT id FROM groups WHERE short_name = 'Б-ИВТ-25-2')),
+
+('Ноев', 'Альберт', NULL,
+ (SELECT id FROM groups WHERE short_name = 'Б-ИВТ-25-2')),
+
+('Пермяков', 'Оскар', NULL,
+ (SELECT id FROM groups WHERE short_name = 'Б-ИВТ-25-2')),
+
+('Рубан', 'Тимур', NULL,
+ (SELECT id FROM groups WHERE short_name = 'Б-ИВТ-25-2')),
+
+('Семенов', 'Дьулуур', NULL,
+ (SELECT id FROM groups WHERE short_name = 'Б-ИВТ-25-2')),
+
+('Сивцев', 'Эркин', NULL,
+ (SELECT id FROM groups WHERE short_name = 'Б-ИВТ-25-2')),
+
+('Старостин', 'Любомир', NULL,
+ (SELECT id FROM groups WHERE short_name = 'Б-ИВТ-25-2')),
+
+('Тимофеев', 'Никон', NULL,
+ (SELECT id FROM groups WHERE short_name = 'Б-ИВТ-25-2')),
+
+('Третьяков', 'Антон', NULL,
+ (SELECT id FROM groups WHERE short_name = 'Б-ИВТ-25-2')),
+
+('Фролова', 'Ксения', NULL,
+ (SELECT id FROM groups WHERE short_name = 'Б-ИВТ-25-2')),
+
+('Эртюков', 'Владимир', NULL,
+ (SELECT id FROM groups WHERE short_name = 'Б-ИВТ-25-2')),
+
+('Яковлев', 'Аян', NULL,
+ (SELECT id FROM groups WHERE short_name = 'Б-ИВТ-25-2'));
+
+SELECT * FROM students;
