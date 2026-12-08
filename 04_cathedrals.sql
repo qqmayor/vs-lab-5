@@ -1,0 +1,52 @@
+CREATE TABLE cathedrals (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(1024) NOT NULL,
+    chief VARCHAR(512) NOT NULL
+);
+
+ALTER TABLE groups
+ADD COLUMN cathedral_id INTEGER
+REFERENCES cathedrals(id);
+INSERT INTO cathedrals (name, chief)
+VALUES
+(
+    'Кафедра информационных технологий',
+    'Васильева Наталья Васильевна'
+),
+(
+    'Математическая экономика и прикладная информатика',
+    'Матвеева Нюргуяна Николаевна'
+);
+
+SELECT * FROM cathedrals;
+UPDATE groups
+SET cathedral_id = (
+    SELECT id FROM cathedrals
+    WHERE name = 'Кафедра информационных технологий'
+)
+WHERE short_name IN (
+    'Б-ИВТ-25-1',
+    'Б-ИВТ-25-2',
+    'Б-ФИИТ-25'
+);
+
+UPDATE groups
+SET cathedral_id = (
+    SELECT id FROM cathedrals
+    WHERE name = 'Математическая экономика и прикладная информатика'
+)
+WHERE short_name = 'Б-ПИ-25-1';
+
+ALTER TABLE groups
+ALTER COLUMN cathedral_id SET NOT NULL;
+
+SELECT
+    groups.id,
+    groups.name,
+    groups.short_name,
+    groups.year,
+    cathedrals.name AS cathedral_name
+FROM groups
+JOIN cathedrals
+    ON groups.cathedral_id = cathedrals.id
+WHERE cathedrals.name = 'Кафедра информационных технологий';
